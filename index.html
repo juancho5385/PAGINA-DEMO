@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SneakerDrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#inicio">SneakerDrop</a>
+        <nav class="site-nav" aria-label="Principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#catalogo">Catalogo</a>
+          <a href="#contacto">Contacto</a>
+          <a href="#footer">Info</a>
+        </nav>
+        <button class="cart-toggle" type="button" data-action="toggle-cart" aria-controls="cart-panel" aria-expanded="false">
+          Carrito
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy card-surface">
+            <span class="eyebrow">Edicion urbana 2026</span>
+            <h1>La tienda donde cada drop se siente exclusivo.</h1>
+            <p>
+              Modelos curados, lanzamientos deseados y zapatillas con actitud. SneakerDrop mezcla estilo,
+              velocidad y calle en una sola vitrina.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#catalogo">Comprar ahora</a>
+              <a class="button button-secondary" href="#contacto">Hablar con el equipo</a>
+            </div>
+          </div>
+
+          <div class="hero-highlight">
+            <span class="floating-chip">Drops semanales</span>
+            <div class="highlight-card">
+              <span class="highlight-label">Nuevo ingreso</span>
+              <strong>Street Heat Runner</strong>
+              <p>Un look agresivo con silueta retro y energia contemporanea.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" class="catalog section-space">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow eyebrow-light">Catalogo destacado</span>
+              <h2>Modelos en tendencia</h2>
+            </div>
+            <p>
+              Una base simple para escalar el shop: productos declarados en datos, renderizados desde una sola fuente
+              y conectados a un carrito con estado centralizado.
+            </p>
+          </div>
+
+          <div class="products-grid" data-products></div>
+        </div>
+      </section>
+
+      <section class="section-space">
+        <div class="container info-grid">
+          <article class="card-surface">
+            <span class="eyebrow eyebrow-light">Experiencia</span>
+            <h2>Compras simples, drops con personalidad.</h2>
+            <p>
+              SneakerDrop combina un diseno editorial con una interfaz directa: ves el producto, lo agregas,
+              revisas el carrito y nos escribis desde la misma pagina.
+            </p>
+          </article>
+
+          <article id="contacto" class="contact-panel">
+            <span class="eyebrow eyebrow-light">Contacto</span>
+            <h2>Escribinos</h2>
+            <form class="contact-form" data-contact-form novalidate>
+              <label>
+                <span>Nombre</span>
+                <input type="text" name="name" placeholder="Tu nombre" required>
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="tu@email.com" required>
+              </label>
+              <label>
+                <span>Mensaje</span>
+                <textarea name="message" rows="5" placeholder="Contanos que modelo estas buscando" required></textarea>
+              </label>
+              <button class="button button-primary" type="submit">Enviar mensaje</button>
+            </form>
+            <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand brand-footer" href="#inicio">SneakerDrop</a>
+          <p>
+            Zapatillas con presencia, compras simples y una estructura pensada para crecer sin mezclar
+            todo en el mismo lugar.
+          </p>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <div class="footer-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catalogo</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div>
+          <h3>Redes</h3>
+          <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">X</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <aside id="cart-panel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h2>Carrito</h2>
+        <p>Tus sneakers elegidas</p>
+      </div>
+      <button class="cart-close" type="button" data-action="close-cart">Cerrar</button>
+    </div>
+
+    <div class="cart-body" data-cart-items>
+      <p class="cart-empty">Todavia no agregaste productos.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong data-cart-total>$0</strong>
+      </div>
+      <button class="button button-accent" type="button" data-action="checkout">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="cart-overlay" data-action="close-cart" hidden></div>
+
+  <script src="data/products.js"></script>
+  <script src="validator.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sNEAKER PROP | Landing Page</title>
+  <meta
+    name="description"
+    content="Landing page de sNEAKER PROP con propuesta de valor, beneficios, prueba social, precio y formulario de contacto."
+  />
+  <style>
+    :root {
+      --bg: #f8f3ee;
+      --bg-soft: #fffaf6;
+      --surface: #fffdfb;
+      --surface-2: #f3e8df;
+      --primary: #d9c5b2;
+      --primary-strong: #b8906f;
+      --secondary: #c7d9d0;
+      --accent: #8a6a55;
+      --text: #3d342d;
+      --text-soft: #6d6057;
+      --white: #ffffff;
+      --border: #e7dbd0;
+      --success: #7ca189;
+      --shadow: 0 12px 30px rgba(94, 73, 58, 0.10);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #fdf8f4 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      max-width: 680px;
+      color: var(--text-soft);
+      font-size: 1rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(199, 217, 208, 0.55);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(94, 73, 58, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary-strong);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    /* =========================
+       Header
+    ========================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 243, 238, 0.78);
+      border-bottom: 1px solid rgba(231, 219, 208, 0.6);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: var(--accent);
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* =========================
+       Hero
+    ========================= */
+    .hero {
+      padding: 48px 0 56px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.4rem, 8vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0 0 18px;
+    }
+
+    .hero-copy p {
+      margin: 0 0 28px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .hero-note {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .hero-visual {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mock-main {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #fffaf8, #f2e8e0);
+      border: 1px solid var(--border);
+    }
+
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .sneaker-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .sneaker-shape {
+      min-height: 180px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,0.95), transparent 28%),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.5), transparent 22%),
+        linear-gradient(135deg, #d8cabf 0%, #c7d9d0 45%, #f1dfd0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sneaker-shape::before {
+      content: "";
+      position: absolute;
+      width: 78%;
+      height: 56%;
+      left: 10%;
+      top: 23%;
+      border-radius: 55% 30% 45% 35%;
+      background: rgba(255,255,255,0.5);
+      transform: rotate(-8deg);
+      box-shadow: inset 0 -10px 20px rgba(138, 106, 85, 0.08);
+    }
+
+    .sneaker-shape::after {
+      content: "";
+      position: absolute;
+      width: 64%;
+      height: 12px;
+      left: 18%;
+      bottom: 22%;
+      border-radius: 999px;
+      background: rgba(138, 106, 85, 0.18);
+    }
+
+    .mock-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* =========================
+       Benefits
+    ========================= */
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      margin-top: 28px;
+    }
+
+    .benefit {
+      padding: 24px;
+    }
+
+    .benefit-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--secondary), #efe0d3);
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .benefit h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: var(--text-soft);
+    }
+
+    /* =========================
+       Social Proof
+    ========================= */
+    .proof-grid {
+      grid-template-columns: 1fr;
+      margin-top: 28px;
+    }
+
+    .metrics {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric span {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .testimonials {
+      display: grid;
+      gap: 16px;
+    }
+
+    .testimonial {
+      padding: 22px;
+    }
+
+    .testimonial p {
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    .testimonial small {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* =========================
+       Pricing
+    ========================= */
+    .pricing-wrap {
+      margin-top: 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .pricing-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      background: rgba(124, 161, 137, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(124, 161, 137, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .price strong {
+      font-size: clamp(2.3rem, 8vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .price span {
+      color: var(--text-soft);
+      padding-bottom: 8px;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pricing-card li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--text-soft);
+    }
+
+    .pricing-card li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .pricing-side {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(199,217,208,0.28), rgba(217,197,178,0.18));
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+
+    .pricing-side h3 {
+      margin: 0 0 10px;
+    }
+
+    .pricing-side p {
+      margin: 0 0 14px;
+      color: var(--text-soft);
+    }
+
+    /* =========================
+       Final CTA + Form
+    ========================= */
+    .cta-box {
+      padding: 28px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .cta-copy p {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 620px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary-strong);
+      box-shadow: 0 0 0 4px rgba(184, 144, 111, 0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-note {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(124, 161, 137, 0.12);
+      border: 1px solid rgba(124, 161, 137, 0.28);
+      color: #486051;
+      font-weight: 600;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    /* =========================
+       Footer
+    ========================= */
+    footer {
+      padding: 28px 0 40px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    /* =========================
+       Responsive
+    ========================= */
+    @media (min-width: 768px) {
+      .hero {
+        padding: 68px 0 72px;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .proof-grid {
+        grid-template-columns: 1.05fr 1fr;
+      }
+
+      .pricing-wrap {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .cta-box {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+
+      .footer-wrap {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-wrap {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .sneaker-card {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navegación -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Inicio sNEAKER PROP">
+        <span class="brand-badge">SP</span>
+        <span>sNEAKER PROP</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#prueba-social">Resultados</a>
+        <a href="#precio">Precio</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a href="#contacto" class="btn btn-primary">Solicitar demo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Lanzamiento destacado</span>
+          <h1>
+            Elevá tu estilo con una propuesta
+            de sneakers pensada para destacar.
+          </h1>
+          <p>
+            sNEAKER PROP combina diseño, confort y una identidad visual moderna para usuarios que buscan
+            verse bien, moverse con comodidad y elegir un producto con personalidad. Ideal para una audiencia
+            urbana, digital y exigente.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Quiero más información</a>
+            <a href="#precio" class="btn btn-secondary">Ver plan principal</a>
+          </div>
+
+          <div class="hero-notes">
+            <span class="hero-note">Diseño actual y versátil</span>
+            <span class="hero-note">Entrega rápida</span>
+            <span class="hero-note">Edición fácil de textos</span>
+          </div>
+        </div>
+
+        <div class="hero-visual card">
+          <div class="hero-panel">
+            <div class="mock-main">
+              <div class="mock-header">
+                <div class="mock-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <small style="color: var(--text-soft); font-weight: 700;">Colección principal</small>
+              </div>
+
+              <div class="sneaker-card">
+                <div class="sneaker-shape" aria-hidden="true"></div>
+
+                <div class="mock-stats">
+                  <div class="stat-box">
+                    <strong>+2.500</strong>
+                    <span>Pares vendidos</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong>4.9/5</strong>
+                    <span>Valoración promedio</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong>24 hs</strong>
+                    <span>Respuesta comercial</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong>Top 3</strong>
+                    <span>En preferencia urbana</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios" class="section">
+      <div class="container">
+        <span class="eyebrow">Beneficios clave</span>
+        <h2 class="section-title">Tres razones para elegir sNEAKER PROP</h2>
+        <p class="section-subtitle">
+          Una propuesta enfocada en resolver lo que más valora el usuario actual: estética, comodidad y confianza al comprar.
+        </p>
+
+        <div class="grid benefits-grid">
+          <article class="card benefit">
+            <div class="benefit-icon">01</div>
+            <h3>Diseño con identidad</h3>
+            <p>
+              Una estética contemporánea y adaptable que funciona tanto en contextos casuales como urbanos.
+            </p>
+          </article>
+
+          <article class="card benefit">
+            <div class="benefit-icon">02</div>
+            <h3>Comodidad real</h3>
+            <p>
+              Materiales y estructura pensados para acompañar el uso diario sin resignar estilo ni presencia.
+            </p>
+          </article>
+
+          <article class="card benefit">
+            <div class="benefit-icon">03</div>
+            <h3>Compra simple y segura</h3>
+            <p>
+              Un proceso claro, rápido y confiable para que el usuario avance con decisión desde el primer clic.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="prueba-social" class="section">
+      <div class="container">
+        <span class="eyebrow">Prueba social</span>
+        <h2 class="section-title">Resultados que generan confianza</h2>
+        <p class="section-subtitle">
+          Podés reemplazar estos números y testimonios por métricas reales de tu marca, ecommerce o campaña.
+        </p>
+
+        <div class="grid proof-grid">
+          <div class="card metrics">
+            <div class="metric">
+              <strong>+18%</strong>
+              <span>Mejora en conversión durante campañas activas</span>
+            </div>
+            <div class="metric">
+              <strong>+2.500</strong>
+              <span>Clientes alcanzados en los primeros meses</span>
+            </div>
+            <div class="metric">
+              <strong>92%</strong>
+              <span>Tasa de satisfacción post compra</span>
+            </div>
+            <div class="metric">
+              <strong>4.9/5</strong>
+              <span>Promedio de reseñas verificadas</span>
+            </div>
+          </div>
+
+          <div class="testimonials">
+            <article class="card testimonial">
+              <p>
+                “Buscaba un modelo que combine presencia y comodidad. sNEAKER PROP cumplió con las dos cosas desde el primer uso.”
+              </p>
+              <small><strong>Martina R.</strong> · Compradora frecuente</small>
+            </article>
+
+            <article class="card testimonial">
+              <p>
+                “La experiencia de compra fue rápida, clara y el producto estuvo a la altura de lo prometido. Muy recomendable.”
+              </p>
+              <small><strong>Lucas G.</strong> · Cliente online</small>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precio / Plan principal -->
+    <section id="precio" class="section">
+      <div class="container">
+        <span class="eyebrow">Plan principal</span>
+        <h2 class="section-title">Una propuesta clara para convertir mejor</h2>
+        <p class="section-subtitle">
+          Esta sección está preparada para mostrar un único plan o precio principal de forma simple y directa.
+        </p>
+
+        <div class="pricing-wrap">
+          <div class="card pricing-card">
+            <span class="pricing-badge">Plan recomendado</span>
+            <h3 style="margin: 0 0 10px; font-size: 1.4rem;">Colección Base</h3>
+
+            <div class="price">
+              <strong>$49.900</strong>
+              <span>/ por par</span>
+            </div>
+
+            <ul>
+              <li>Diseño moderno y adaptable a uso diario</li>
+              <li>Combinación equilibrada entre confort y estilo</li>
+              <li>Presentación visual atractiva para ecommerce</li>
+              <li>Soporte comercial y seguimiento post compra</li>
+              <li>Textos y condiciones fácilmente editables</li>
+            </ul>
+
+            <a href="#contacto" class="btn btn-primary">Elegir este plan</a>
+          </div>
+
+          <aside class="pricing-side">
+            <h3>¿Qué incluye esta landing?</h3>
+            <p>
+              Diseño mobile-first, secciones listas para editar, CTA visibles, formulario simple y estructura optimizada para GitHub Pages o Vercel.
+            </p>
+            <p>
+              También podés cambiar fácilmente:
+            </p>
+            <ul style="margin: 0; padding-left: 18px; color: var(--text-soft);">
+              <li>Nombre de producto o marca</li>
+              <li>Precio y oferta principal</li>
+              <li>Testimonios y métricas</li>
+              <li>Tono de comunicación</li>
+              <li>Descripción del usuario ideal</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final + formulario -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="card cta-box">
+          <div class="cta-copy">
+            <span class="eyebrow">CTA final</span>
+            <h2 class="section-title">Recibí información y llevá sNEAKER PROP al siguiente nivel</h2>
+            <p>
+              Completá el formulario y te contactaremos para mostrarte el producto, resolver dudas y compartir la propuesta comercial.
+            </p>
+          </div>
+
+          <div>
+            <form id="contactForm">
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+              </div>
+
+              <div class="field">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" placeholder="tunombre@email.com" required />
+              </div>
+
+              <div class="field">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Contanos qué necesitás o qué te interesa conocer."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Enviar consulta</button>
+              <p class="form-note">Formulario demo en frontend. Podés conectarlo luego con Formspree, Netlify Forms o tu backend.</p>
+              <div id="successMessage" class="success-message">
+                Gracias por tu consulta. Recibimos tus datos correctamente.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-wrap">
+      <div>© 2026 sNEAKER PROP. Todos los derechos reservados.</div>
+      <div>Landing autocontenida en HTML + CSS + JS vanilla.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Interacción simple del formulario
+    const form = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!nombre || !email) return;
+
+      successMessage.classList.add("show");
+      form.reset();
+
+      setTimeout(() => {
+        successMessage.classList.remove("show");
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
