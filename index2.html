@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SneakerDrop - Zapatillas Exclusivas</title>
+
+  <style>
+    /* =========================
+       🎨 SISTEMA DE DISEÑO
+    ========================= */
+    :root {
+      --primary: #703976;
+      --secondary: #6964F1;
+      --neutral: #0f172a;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 48px;
+      --space-6: 64px;
+
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.25rem;
+      --text-xl: 1.5rem;
+      --text-2xl: 2rem;
+      --text-3xl: 2.5rem;
+
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      color: var(--neutral);
+      line-height: 1.6;
+      background: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* =========================
+       🔤 JERARQUÍA TIPOGRÁFICA
+    ========================= */
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--space-2);
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    p {
+      font-size: var(--text-base);
+      margin-bottom: var(--space-2);
+      opacity: 0.85;
+    }
+
+    /* =========================
+       🔘 BOTONES
+    ========================= */
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+    }
+
+    section {
+      padding: var(--space-5) 0;
+    }
+
+    /* =========================
+       🚀 HERO
+    ========================= */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: var(--space-6) var(--space-2);
+    }
+
+    .hero p {
+      opacity: 0.95;
+      max-width: 500px;
+      margin: auto;
+      margin-bottom: var(--space-3);
+    }
+
+    /* =========================
+       🧱 GRID (RESPONSIVE REAL)
+    ========================= */
+    .grid {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: var(--text-3xl); }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* =========================
+       📦 CARDS
+    ========================= */
+    .card {
+      padding: var(--space-3);
+      border-radius: var(--radius);
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .social {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    /* =========================
+       💰 PRICING
+    ========================= */
+    .price-box {
+      background: var(--primary);
+      color: white;
+      padding: var(--space-4);
+      border-radius: var(--radius);
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .price {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin: var(--space-2) 0;
+    }
+
+    /* =========================
+       📩 FORM
+    ========================= */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-width: 400px;
+      margin: auto;
+    }
+
+    input, button {
+      padding: var(--space-2);
+      border-radius: var(--radius);
+      border: none;
+      font-size: var(--text-base);
+    }
+
+    input {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cta {
+      background: var(--secondary);
+      color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Conseguí las zapatillas que todos buscan</h1>
+      <p>Ediciones limitadas, drops exclusivos y los modelos más hype del momento.</p>
+      <a href="#formulario" class="btn">Ver catálogo</a>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section>
+    <div class="container">
+      <h2>¿Por qué elegir SneakerDrop?</h2>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>🔥 Exclusividad real</h3>
+          <p>Accedé a modelos que no se consiguen en tiendas tradicionales.</p>
+        </div>
+
+        <div class="card">
+          <h3>⚡ Compra rápida</h3>
+          <p>Proceso simple para asegurar tu par antes de que se agote.</p>
+        </div>
+
+        <div class="card">
+          <h3>✔ Garantía de autenticidad</h3>
+          <p>Todos nuestros productos son 100% originales y verificados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social">
+    <div class="container">
+      <h2>Confían en nosotros</h2>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <p>"Conseguí unas Air Jordan que no encontraba en ningún lado."</p>
+          <strong>- Cliente satisfecho</strong>
+        </div>
+
+        <div class="card">
+          <p>"Entrega rápida y calidad impecable. Recomiendo 100%."</p>
+          <strong>- Comprador verificado</strong>
+        </div>
+
+        <div class="card">
+          <h3>+5.000</h3>
+          <p>Clientes felices en toda Latinoamérica</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section>
+    <div class="container">
+      <h2>Oferta destacada</h2>
+
+      <div class="price-box">
+        <h3>Drop exclusivo</h3>
+        <p class="price">$199 USD</p>
+        <p>Stock limitado. Últimas unidades disponibles.</p>
+        <a href="#formulario" class="btn">Reservar ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta" id="formulario">
+    <div class="container">
+      <h2>Reservá tu par ahora</h2>
+      <p>Dejanos tus datos y te contactamos con disponibilidad inmediata.</p>
+
+      <form id="contactForm">
+        <input type="text" placeholder="Nombre" required />
+        <input type="email" placeholder="Email" required />
+        <input type="text" placeholder="Modelo que te interesa" />
+        <button type="submit">Quiero mi par</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Gracias! Te vamos a contactar en breve.');
+        form.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>
